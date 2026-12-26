@@ -66,7 +66,7 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 .ordner { position: relative; display: block; padding: 0.6rem 0.6rem 0.75rem; border: 2px solid var(--tinte); border-radius: 0 14px 14px; background: var(--flaeche); line-height: 1.35; text-decoration: none; }
 .ordner::before { content: ''; position: absolute; left: -2px; bottom: 100%; width: 45%; height: 0.75rem; border: 2px solid var(--tinte); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--akzent); }
 .ordner strong { display: block; margin-top: 0.5rem; font-size: 1.1rem; }
-.ordnerbilder { display: grid; grid-auto-flow: column; grid-auto-columns: auto; gap: 3px; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--linie); overflow: hidden; }
+.ordnerbilder { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--linie); overflow: hidden; }
 .ordnerbilder img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 
 .saisons { display: grid; gap: 0.6rem; }
