@@ -66,7 +66,7 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 .ordner { position: relative; display: block; padding: 0.6rem 0.6rem 0.75rem; border: 2px solid var(--tinte); border-radius: 0 14px 14px; background: var(--flaeche); line-height: 1.35; text-decoration: none; }
 .ordner::before { content: ''; position: absolute; left: -2px; bottom: 100%; width: 45%; height: 0.75rem; border: 2px solid var(--tinte); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--akzent); }
 .ordner strong { display: block; margin-top: 0.5rem; font-size: 1.1rem; }
-.ordnerbilder { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--linie); overflow: hidden; }
+.ordnerbilder { display: grid; grid-auto-flow: column; grid-auto-columns: auto; gap: 3px; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--linie); overflow: hidden; }
 .ordnerbilder img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 
 .saisons { display: grid; gap: 0.6rem; }
@@ -97,6 +97,28 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .anmelden h1 { font-size: 2rem; }
 .anmelden .knopf { justify-self: center; }
 
+/* Abgeben und Social Media */
+form.breit { max-width: none; }
+form.breit > :is(label, .infokasten, .warnungen) { max-width: 34rem; }
+.dateiwahl { padding: 1.25rem 1rem; border: 2px dashed var(--leise); border-radius: 14px; }
+.dateiwahl input { display: block; width: 100%; margin: 0.6rem 0; font-weight: 400; }
+.haken { display: flex; align-items: center; gap: 0.6rem; min-height: 2.5rem; font-weight: 700; cursor: pointer; }
+.haken input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--akzent); }
+.infokasten, .warnung { max-width: 34rem; padding: 0.7rem 0.9rem; border-radius: 10px; background: light-dark(#ffe7d3, #3a2a1c); color: light-dark(#8f3500, #ffb37a); overflow-wrap: anywhere; }
+.warnungen { display: grid; gap: 0.5rem; }
+.warnungen:empty { display: none; }
+.medienraster, .abgabeliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; align-items: start; }
+.abgabeliste:empty { display: none; }
+.medienkarte { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding: 0.75rem; border: 2px solid var(--tinte); border-radius: 14px; background: var(--flaeche); overflow-wrap: anywhere; }
+.medienkarte > :is(img, video, .keinbild) { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 8px; background: #121210; color: #f3efe7; }
+.keinbild { display: grid; place-items: center; padding: 1rem; font-size: 0.875rem; text-align: center; }
+.medienkarte select { width: auto; margin: 0; }
+.verwenden { display: flex; gap: 0.5rem; }
+.personenwahl summary { padding: 0.3rem 0; border: 0; background: none; font-weight: 700; }
+.knopf:disabled { opacity: 0.5; cursor: default; }
+.pillen.umbruch { flex-wrap: wrap; overflow: visible; }
+.personenliste { display: grid; gap: 0.25rem; }
+
 /* Fotoansicht und Diashow, immer dunkel */
 .dunkel { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; background: #121210; color: #f3efe7; --linie: #56514a; --tinte: #f3efe7; }
 .fotoleiste { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: calc(0.5rem + env(safe-area-inset-top)) 0.75rem 0.5rem; }
@@ -106,7 +128,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .links { left: 0.75rem; }
 .rechts { right: 0.75rem; }
 .fotoangabe { padding: 0.4rem 0.75rem 0.25rem; font-size: 0.875rem; text-align: center; }
-.fototaten { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; max-width: 34rem; margin: 0 auto; padding: 0 0.25rem calc(0.5rem + env(safe-area-inset-bottom)); }
+.fototaten { display: grid; grid-auto-flow: column; grid-auto-columns: auto; width: 100%; max-width: 34rem; margin: 0 auto; padding: 0 0.25rem calc(0.5rem + env(safe-area-inset-bottom)); }
 .fototaten button { display: grid; justify-items: center; gap: 0.2rem; padding: 0.4rem 0; border: 0; background: none; color: inherit; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
 .fototaten [aria-pressed=true] { color: #ff7a2e; }
 .diashowleiste { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); }

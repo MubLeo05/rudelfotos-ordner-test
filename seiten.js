@@ -3,7 +3,10 @@ import { fotosVon } from './bilder.js'
 import { albenVon, alleAlben, datumLesbar, el, nachSaison, nurLayout, ordnerMit, speicher, teamnamen, zahl, zeichen } from './bausteine.js'
 
 const offeneSaisons = new Set()
-const testhinweis = () => el('p', { class: 'testhinweis' }, 'Testseite: erfundene Alben, gezeichnete Bilder')
+export const testhinweis = () => el('p', { class: 'testhinweis' }, 'Testseite: erfundene Alben, gezeichnete Bilder')
+/** Zum Testen im Menü wählbar: mitglied, coach oder foto (Fotoverantwortlich). */
+export const rolle = () => speicher.lesen('rolle', 'foto')
+const ROLLEN = [['mitglied', 'Mitglied'], ['coach', 'Coach'], ['foto', 'Fotoverantwortlich']]
 const meinTeam = () => ordnerMit(speicher.lesen('meinteam', 'u11'))
 
 export function logo(groesse) {
@@ -16,8 +19,12 @@ function menue(neuZeichnen) {
     el('label', {}, 'Mein Team (zum Testen)', el('select', { change: e => { speicher.merken('meinteam', e.target.value); neuZeichnen() } },
       el('option', { value: '' }, 'Keines'),
       ORDNER.filter(({ id }) => id !== 'verein').map(({ id, name }) => el('option', { value: id, selected: id === meinTeam()?.id }, name)))),
-    el('a', { href: '#/neu' }, 'Album anlegen'),
-    el('button', { click: nurLayout }, 'Meldungen und Papierkorb'),
+    el('label', {}, 'Rolle (zum Testen)', el('select', { change: e => { speicher.merken('rolle', e.target.value); neuZeichnen() } },
+      ROLLEN.map(([id, name]) => el('option', { value: id, selected: id === rolle() }, name)))),
+    rolle() !== 'mitglied' && el('a', { href: '#/abgeben' }, 'Fotos und Videos abgeben'),
+    rolle() === 'foto' && el('a', { href: '#/social/offen' }, 'Social Media'),
+    rolle() === 'foto' && el('a', { href: '#/neu' }, 'Album anlegen'),
+    rolle() === 'foto' && el('button', { click: nurLayout }, 'Meldungen und Papierkorb'),
     el('a', { href: '#/anmelden' }, 'Abmelden'))
   const knopf = el('button', { class: 'rund', 'aria-label': 'Menü', 'aria-expanded': 'false', click: () => umschalten(inhalt.hidden) }, zeichen('zahnrad'))
   const huelle = el('div', { class: 'menuehuelle', keydown: e => { if (e.key === 'Escape' && !inhalt.hidden) { umschalten(false); knopf.focus() } } }, knopf, inhalt)
@@ -30,7 +37,7 @@ function menue(neuZeichnen) {
   return huelle
 }
 
-function unterkopf(titel, zurueck, text) {
+export function unterkopf(titel, zurueck, text) {
   return el('header', { class: 'unterkopf' }, el('a', { href: zurueck }, `‹ ${text}`), el('h1', {}, titel))
 }
 

@@ -1,6 +1,8 @@
 import { alleAlben, ordnerMit } from './bausteine.js'
 import { fotosVon } from './bilder.js'
 import { diashow, fotoansicht } from './fotoansicht.js'
+import { abgegebeneLaden } from './social.js'
+import { abgabeseite, istSocialliste, socialseite } from './socialseiten.js'
 import { albumformular, albumseite, anmeldeseite, LISTEN, markierteFotos, meineFotos, ordnerseite, startseite, unbekannt } from './seiten.js'
 
 const seite = document.getElementById('seite'), darueber = document.getElementById('darueber')
@@ -13,6 +15,8 @@ function bestimmen() {
   if (!erstes) return { inhalt: startseite(zeichnen) }
   if (erstes === 'neu') return { inhalt: albumformular() }
   if (erstes === 'anmelden') return { inhalt: anmeldeseite() }
+  if (erstes === 'abgeben') return { inhalt: abgabeseite() }
+  if (erstes === 'social') return { inhalt: socialseite(istSocialliste(zweites) ? zweites : 'offen', zeichnen) }
   if (erstes === 'meine-fotos') {
     const art = LISTEN.some(liste => liste.art === zweites) ? zweites : 'ich'
     const grund = `#/meine-fotos/${art}`
@@ -68,4 +72,5 @@ addEventListener('scroll', () => { if (!offen) stand = scrollY }, { passive: tru
 history.scrollRestoration = 'manual'
 addEventListener('hashchange', gewechselt)
 jetzt = location.hash || '#/'
+await abgegebeneLaden()
 zeichnen()

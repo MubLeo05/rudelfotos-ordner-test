@@ -1,5 +1,6 @@
 import { el, melden, nurLayout, speicher, zeichen } from './bausteine.js'
-import { logo } from './seiten.js'
+import { logo, rolle } from './seiten.js'
+import { ankreuzen, istAngekreuzt } from './social.js'
 
 /** Ein Foto über den ganzen Bildschirm. Blättern mit Pfeiltasten, Knöpfen oder Wischen. */
 export function fotoansicht({ fotos, stelle, adresse, schliessen }) {
@@ -17,6 +18,14 @@ export function fotoansicht({ fotos, stelle, adresse, schliessen }) {
     } }, zeichen(form, an), name)
   }
 
+  function socialknopf() {
+    const { id } = fotos[stelle], an = istAngekreuzt(id)
+    return el('button', { 'aria-pressed': String(an), 'aria-label': 'Gut für Social Media', 'data-art': 'social', click: () => {
+      zeichnen(!ankreuzen(id, 'Test Person') ? 'Schon bearbeitet, bleibt angekreuzt' : an ? 'Nicht mehr für Social Media' : 'Gut für Social Media, der Fotoverantwortliche sieht es')
+      taten.querySelector('[data-art=social]').focus()
+    } }, zeichen('stern', an), 'Social')
+  }
+
   function zeichnen(text = 'Hochgeladen von Test Person') {
     const foto = fotos[stelle]
     bild.src = foto.bild
@@ -28,6 +37,7 @@ export function fotoansicht({ fotos, stelle, adresse, schliessen }) {
     taten.replaceChildren(
       markierung('gefaellt', 'Gefällt mir', 'herz', 'Gemerkt unter «Meine Fotos»'),
       markierung('ich', 'Das bin ich', 'person', 'Gemerkt unter «Meine Fotos»'),
+      ...rolle() === 'mitglied' ? [] : [socialknopf()],
       el('button', { click: nurLayout }, zeichen('personen'), 'Personen'),
       el('button', { click: teilen }, zeichen('teilen'), 'Teilen'),
       el('button', { click: nurLayout }, zeichen('fahne'), 'Melden'))

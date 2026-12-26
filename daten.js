@@ -27,3 +27,35 @@ export const ALBEN = [
   { id: 'herbstcamp-2025', titel: 'Herbstcamp 2025', datum: '2025-10-11', teams: ['u11', 'u13'], anzahl: 19 },
   { id: 'saisonstart', titel: 'Saisonstart', datum: '2024-09-14', teams: ['u11', 'herren'], anzahl: 13 },
 ]
+
+/** Alle Namen sind erfunden. */
+export const PERSONEN = [
+  { id: 'lea', name: 'Lea Beispiel', team: 'u11' },
+  { id: 'tim', name: 'Tim Probe', team: 'u11' },
+  { id: 'mia', name: 'Mia Muster', team: 'u13' },
+  { id: 'noah', name: 'Noah Test', team: 'u16' },
+]
+
+/** Wer auf welchem Bild markiert ist, Album und Fotonummer oder abgegebene Datei. */
+export const MARKIERT = {
+  'herbstcamp/2': ['lea', 'tim'],
+  'herbstcamp/5': ['mia'],
+  'weihnachtsturnier/1': ['lea'],
+  'video-penalty': ['mia'],
+}
+
+/** Von Coaches angekreuzte Fotos aus den Alben, für den Anfang. */
+export const ANGEKREUZT = {
+  'herbstcamp/2': { von: 'Coach Beispiel', stand: 'offen' },
+  'herbstcamp/5': { von: 'Coach Probe', stand: 'verwendet', kanal: 'Instagram', datum: '2026-10-14' },
+  'weihnachtsturnier/1': { von: 'Coach Beispiel', stand: 'offen' },
+}
+
+/** Schon abgegebene Dateien, für den Anfang. */
+export const ABGEGEBEN = [
+  { id: 'video-torjubel', name: 'torjubel.mp4', art: 'video', adresse: 'videos/torjubel.mp4', team: 'u11', anlass: 'Weihnachtsturnier', von: 'Coach Beispiel', social: true },
+  { id: 'video-penalty', name: 'penalty.mp4', art: 'video', adresse: 'videos/penalty.mp4', team: 'u13', anlass: 'Heimrunde Dezember', von: 'Coach Probe', social: true },
+]
+
+/** Höchstgrösse pro Datei in MB. Kleiner gerechnet wird nie, damit die Qualität bleibt. */
+export const HOECHSTENS_MB = { foto: 60, video: 250 }
