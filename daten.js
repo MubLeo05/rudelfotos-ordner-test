@@ -12,8 +12,8 @@ export const ORDNER = [
 
 // Ein Album mit mehreren Teams erscheint in jedem dieser Ordner.
 export const ALBEN = [
-  { id: 'weihnachtsturnier', titel: 'Weihnachtsturnier', datum: '2026-12-19', teams: ['u9', 'u11'], anzahl: 24 },
-  { id: 'heimrunde-dezember', titel: 'Heimrunde Dezember', datum: '2026-12-06', teams: ['u13'], anzahl: 18 },
+  { id: 'weihnachtsturnier', titel: 'Weihnachtsturnier', datum: '2026-12-19', teams: ['u9', 'u11'], anzahl: 24, neu: true },
+  { id: 'heimrunde-dezember', titel: 'Heimrunde Dezember', datum: '2026-12-06', teams: ['u13'], anzahl: 18, neu: true },
   { id: 'chlausabend', titel: 'Chlausabend', datum: '2026-12-05', teams: ['verein'], anzahl: 15 },
   { id: 'spitzenspiel', titel: 'Spitzenspiel', datum: '2026-11-28', teams: ['herren'], anzahl: 21 },
   { id: 'meisterschaft-3', titel: 'Meisterschaft, 3. Runde', datum: '2026-11-15', teams: ['u16'], anzahl: 12 },
@@ -24,4 +24,7 @@ export const ALBEN = [
   { id: 'sommerfest', titel: 'Sommerfest', datum: '2026-06-27', teams: ['verein'], anzahl: 20 },
   { id: 'saisonabschluss', titel: 'Saisonabschluss', datum: '2026-04-18', teams: ['u11', 'u13'], anzahl: 16 },
   { id: 'playoffs', titel: 'Playoffs', datum: '2026-03-14', teams: ['herren', 'u18'], anzahl: 22 },
+  { id: 'trainingstag', titel: 'Trainingstag', datum: '2025-11-22', teams: ['u11', 'u9'], anzahl: 11 },
+  { id: 'herbstcamp-2025', titel: 'Herbstcamp 2025', datum: '2025-10-11', teams: ['u11', 'u13'], anzahl: 19 },
+  { id: 'saisonstart', titel: 'Saisonstart', datum: '2024-09-14', teams: ['u11', 'herren'], anzahl: 13 },
 ]

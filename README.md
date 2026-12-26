@@ -1,11 +1,17 @@
-# Team-Ordner, Testseite
+# RudelFotos mit Team-Ordnern, Testseite
 
-Kleine Demo für ein Fotoalbum mit einem Ordner pro Team (U7, U9, U11 usw.). Alle Alben sind erfunden, statt Fotos stehen farbige Flächen.
+Testet das Layout eines Fotoalbums mit einem Ordner pro Team (U7, U9, U11 usw.). Alle Alben sind erfunden, die Bilder gezeichnet. Login, Hochladen und Datenbank gibt es hier nicht.
 
-- Startseite: ein Ordner pro Team, das eigene Team zuerst
-- Ordner: die Alben des Teams, nach Saison
-- Ein Album mit mehreren Teams erscheint in jedem dieser Ordner
+| Datei | Inhalt |
+|---|---|
+| `daten.js` | Ordner und Alben, hier etwas ergänzen |
+| `seiten.js` | Startseite, Ordner, Album, «Meine Fotos», Formular |
+| `fotoansicht.js` | Einzelnes Foto und Diashow |
+| `bilder.js` | gezeichnete Platzhalter |
+| `app.js` | Adressen und Wechsel zwischen den Seiten |
 
-Ordner und Alben stehen in `daten.js`. Lokal ansehen: `npx serve` oder ein anderer kleiner Webserver, direkt als Datei geöffnet geht es nicht.
+Ein Album mit mehreren Teams erscheint in jedem dieser Ordner. «Gefällt mir» und «Das bin ich» bleiben nur im eigenen Browser.
+
+Lokal ansehen mit einem kleinen Webserver, zum Beispiel `npx serve`. Schriften: Bungee und Inter (SIL Open Font License, siehe `schriften/`).
 
 **Dieses Repo ist öffentlich: keine echten Fotos, Namen oder Zugangsdaten hineinlegen.**
