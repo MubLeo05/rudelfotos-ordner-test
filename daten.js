@@ -1,0 +1,27 @@
+// Erfundene Daten. Für neue Ordner eine Zeile in ORDNER ergänzen, für neue Alben eine in ALBEN.
+export const ORDNER = [
+  { id: 'u7', name: 'U7' },
+  { id: 'u9', name: 'U9' },
+  { id: 'u11', name: 'U11' },
+  { id: 'u13', name: 'U13' },
+  { id: 'u16', name: 'U16' },
+  { id: 'u18', name: 'U18' },
+  { id: 'herren', name: 'Herren' },
+  { id: 'verein', name: 'Ganzer Verein' },
+]
+
+// Ein Album mit mehreren Teams erscheint in jedem dieser Ordner.
+export const ALBEN = [
+  { id: 'weihnachtsturnier', titel: 'Weihnachtsturnier', datum: '2026-12-19', teams: ['u9', 'u11'], anzahl: 24 },
+  { id: 'heimrunde-dezember', titel: 'Heimrunde Dezember', datum: '2026-12-06', teams: ['u13'], anzahl: 18 },
+  { id: 'chlausabend', titel: 'Chlausabend', datum: '2026-12-05', teams: ['verein'], anzahl: 15 },
+  { id: 'spitzenspiel', titel: 'Spitzenspiel', datum: '2026-11-28', teams: ['herren'], anzahl: 21 },
+  { id: 'meisterschaft-3', titel: 'Meisterschaft, 3. Runde', datum: '2026-11-15', teams: ['u16'], anzahl: 12 },
+  { id: 'erstes-turnier', titel: 'Unser erstes Turnier', datum: '2026-11-08', teams: ['u9'], anzahl: 9 },
+  { id: 'auswaertsspiel', titel: 'Auswärtsspiel', datum: '2026-10-25', teams: ['u18'], anzahl: 14 },
+  { id: 'herbstcamp', titel: 'Herbstcamp', datum: '2026-10-10', teams: ['u11', 'u13', 'u16'], anzahl: 30 },
+  { id: 'teamfotos', titel: 'Teamfotos', datum: '2026-09-12', teams: ['u11'], anzahl: 6 },
+  { id: 'sommerfest', titel: 'Sommerfest', datum: '2026-06-27', teams: ['verein'], anzahl: 20 },
+  { id: 'saisonabschluss', titel: 'Saisonabschluss', datum: '2026-04-18', teams: ['u11', 'u13'], anzahl: 16 },
+  { id: 'playoffs', titel: 'Playoffs', datum: '2026-03-14', teams: ['herren', 'u18'], anzahl: 22 },
+]
