@@ -61,7 +61,8 @@ export function hindernis(datei) {
   return `${art === 'video' ? 'Dieses Video' : 'Dieses Foto'} ist zu gross (${groesseLesbar(datei.size)}, höchstens ${HOECHSTENS_MB[art]} MB). Schick es bitte direkt dem Fotoverantwortlichen, im Original und nicht als normales WhatsApp-Video, sonst leidet die Qualität.`
 }
 
-const eintraege = () => speicher.lesen('social', ANGEKREUZT)
+/** Frühere Testeinträge hiessen noch «Instagram». */
+const eintraege = () => Object.fromEntries(Object.entries(speicher.lesen('social', ANGEKREUZT)).map(([id, e]) => [id, e.kanal === 'Instagram' ? { ...e, kanal: 'Social Media' } : e]))
 export const gesperrte = () => speicher.lesen('gesperrt', [])
 const markierte = () => ({ ...MARKIERT, ...speicher.lesen('markiert', {}) })
 export const markiertAuf = id => markierte()[id] ?? []

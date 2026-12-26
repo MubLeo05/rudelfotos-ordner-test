@@ -47,7 +47,7 @@ export const MARKIERT = {
 /** Von Coaches angekreuzte Fotos aus den Alben, für den Anfang. */
 export const ANGEKREUZT = {
   'herbstcamp/2': { von: 'Coach Beispiel', stand: 'offen' },
-  'herbstcamp/5': { von: 'Coach Probe', stand: 'verwendet', kanal: 'Instagram', datum: '2026-10-14' },
+  'herbstcamp/5': { von: 'Coach Probe', stand: 'verwendet', kanal: 'Social Media', datum: '2026-10-14' },
   'weihnachtsturnier/1': { von: 'Coach Beispiel', stand: 'offen' },
 }
 

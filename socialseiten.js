@@ -99,7 +99,7 @@ function karte(ding, danach) {
   const tun = schritt => async () => { try { await schritt(); danach() } catch { melden('Das hat nicht geklappt.') } }
   const setzen = angaben => tun(() => standSetzen(ding.id, angaben))
   const gesperrt = ding.moechtenNicht.length > 0
-  const kanal = el('select', { 'aria-label': 'Wo verwendet?' }, el('option', {}, 'Instagram'), el('option', {}, 'Website'))
+  const kanal = el('select', { 'aria-label': 'Wo verwendet?' }, el('option', {}, 'Social Media'), el('option', {}, 'Website'))
   const knopf = (text, klick, art = ' still') => el('button', { class: `knopf${art}`, click: klick }, text)
   return el('li', { class: 'medienkarte' }, medium(ding),
     el('strong', {}, `${ding.anlass} · ${ding.teams}`),
