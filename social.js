@@ -101,3 +101,13 @@ export function sammlung() {
     return { ...ding, moechtenNicht, liste: ding.stand === 'verwendet' && moechtenNicht.length > 0 ? 'entfernen' : ding.stand }
   })
 }
+
+const notizkennung = (person, ding) => [person, ding.id, ding.kanal, ding.datum].join('|')
+/** Veröffentlichte Bilder mit dieser Person, die sie oder ihre Eltern noch nicht als gesehen bestätigt haben. */
+export function notizen(person) {
+  const gesehen = speicher.lesen('gesehen', [])
+  return sammlung().filter(ding => ding.stand === 'verwendet' && markiertAuf(ding.id).includes(person) && !gesehen.includes(notizkennung(person, ding)))
+}
+export function gesehenSetzen(person, dinge) {
+  speicher.merken('gesehen', [...speicher.lesen('gesehen', []), ...dinge.map(ding => notizkennung(person, ding))])
+}

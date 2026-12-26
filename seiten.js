@@ -1,12 +1,15 @@
-import { ORDNER } from './daten.js'
+import { ORDNER, PERSONEN } from './daten.js'
 import { fotosVon } from './bilder.js'
 import { albenVon, alleAlben, datumLesbar, el, nachSaison, nurLayout, ordnerMit, speicher, teamnamen, zahl, zeichen } from './bausteine.js'
+import { gesehenSetzen, notizen } from './social.js'
 
 const offeneSaisons = new Set()
 export const testhinweis = () => el('p', { class: 'testhinweis' }, 'Testseite: erfundene Alben, gezeichnete Bilder')
 /** Zum Testen im Menü wählbar: mitglied, coach oder foto (Fotoverantwortlich). */
 export const rolle = () => speicher.lesen('rolle', 'foto')
 const ROLLEN = [['mitglied', 'Mitglied'], ['coach', 'Coach'], ['foto', 'Fotoverantwortlich']]
+/** Wessen Notizen die Startseite zeigt: die Person selbst oder ihre Eltern. */
+const ich = () => PERSONEN.find(({ id }) => id === speicher.lesen('ich', 'mia'))
 const meinTeam = () => ordnerMit(speicher.lesen('meinteam', 'u11'))
 
 export function logo(groesse) {
@@ -21,6 +24,9 @@ function menue(neuZeichnen) {
       ORDNER.filter(({ id }) => id !== 'verein').map(({ id, name }) => el('option', { value: id, selected: id === meinTeam()?.id }, name)))),
     el('label', {}, 'Rolle (zum Testen)', el('select', { change: e => { speicher.merken('rolle', e.target.value); neuZeichnen() } },
       ROLLEN.map(([id, name]) => el('option', { value: id, selected: id === rolle() }, name)))),
+    el('label', {}, 'Ich bin, oder mein Kind ist (zum Testen)', el('select', { change: e => { speicher.merken('ich', e.target.value); neuZeichnen() } },
+      el('option', { value: '' }, 'Niemand davon'),
+      PERSONEN.map(({ id, name }) => el('option', { value: id, selected: id === ich()?.id }, name)))),
     rolle() !== 'mitglied' && el('a', { href: '#/abgeben' }, 'Fotos und Videos abgeben'),
     rolle() === 'foto' && el('a', { href: '#/social/offen' }, 'Social Media'),
     rolle() === 'foto' && el('a', { href: '#/neu' }, 'Album anlegen'),
@@ -69,6 +75,19 @@ function saisonzeile(saison, alben, ordner) {
     albenliste(alben, ordner)))
 }
 
+/** Hinweis beim Öffnen, dass ein Bild mit dieser Person veröffentlicht wurde. Bleibt, bis man «Gesehen» wählt. */
+function notizkarte(neuZeichnen) {
+  const person = ich(), dinge = person ? notizen(person.id) : []
+  if (dinge.length === 0) return null
+  const gesehen = () => { gesehenSetzen(person.id, dinge); neuZeichnen(); document.getElementById('seite').focus({ preventScroll: true }) }
+  return el('section', { class: 'notiz', 'aria-label': 'Veröffentlichte Bilder' },
+    el('ul', {}, dinge.map(({ art, adresse, anlass, kanal, datum }) => el('li', {},
+      art === 'video' ? el('video', { src: `${adresse}#t=0.1`, controls: true, playsinline: true, preload: 'metadata', 'aria-label': `Video mit ${person.name}` }) : el('img', { src: adresse, alt: `Foto mit ${person.name}` }),
+      el('p', {}, el('strong', {}, `Ein ${art === 'video' ? 'Video' : 'Foto'} mit ${person.name} wurde auf ${kanal === 'Website' ? 'der Website' : kanal} veröffentlicht.`), el('br'), el('small', {}, `${anlass} · ${datumLesbar(datum)}`))))),
+    el('p', { class: 'leise' }, 'Nicht einverstanden? Melde dich beim Fotoverantwortlichen, dann wird es entfernt.'),
+    el('button', { class: 'knopf', click: gesehen }, 'Gesehen'))
+}
+
 export function startseite(neuZeichnen) {
   const nachTeam = speicher.lesen('reihenfolge', 'team') === 'team'
   const mein = meinTeam()
@@ -81,6 +100,7 @@ export function startseite(neuZeichnen) {
       el('header', { class: 'startkopf' }, logo('2.75rem'), el('h1', {}, 'RudelFotos'),
         el('a', { class: 'rund', href: '#/meine-fotos/ich', 'aria-label': 'Meine Fotos' }, zeichen('bild')), menue(neuZeichnen)),
       el('main', {},
+        notizkarte(neuZeichnen),
         el('div', { class: 'umschalter', role: 'group', 'aria-label': 'Reihenfolge der Alben' },
           el('button', { 'aria-pressed': String(nachTeam), click: waehlen('team') }, 'Nach Team'),
           el('button', { 'aria-pressed': String(!nachTeam), click: waehlen('datum') }, 'Nach Datum')),

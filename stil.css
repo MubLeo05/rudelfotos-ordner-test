@@ -119,6 +119,13 @@ form.breit > :is(label, .infokasten, .warnungen) { max-width: 34rem; }
 .pillen.umbruch { flex-wrap: wrap; overflow: visible; }
 .personenliste { display: grid; gap: 0.25rem; }
 
+.notiz { display: grid; gap: 0.75rem; justify-items: start; margin-bottom: 1.25rem; padding: 0.9rem; border: 2px solid var(--akzent); border-radius: 14px; background: var(--flaeche); }
+.notiz ul { display: grid; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
+.notiz li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.notiz li > :is(img, video) { width: 9rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #121210; }
+.notiz li > p { flex: 1 1 14rem; }
+.notiz p { margin: 0; }
+
 /* Fotoansicht und Diashow, immer dunkel */
 .dunkel { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; background: #121210; color: #f3efe7; --linie: #56514a; --tinte: #f3efe7; }
 .fotoleiste { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: calc(0.5rem + env(safe-area-inset-top)) 0.75rem 0.5rem; }
