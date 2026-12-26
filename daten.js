@@ -1,6 +1,5 @@
 // Erfundene Daten. Für neue Ordner eine Zeile in ORDNER ergänzen, für neue Alben eine in ALBEN.
 export const ORDNER = [
-  { id: 'u7', name: 'U7' },
   { id: 'u9', name: 'U9' },
   { id: 'u11', name: 'U11' },
   { id: 'u13', name: 'U13' },

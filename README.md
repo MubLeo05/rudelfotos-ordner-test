@@ -1,6 +1,6 @@
 # RudelFotos mit Team-Ordnern, Testseite
 
-Testet das Layout eines Fotoalbums mit einem Ordner pro Team (U7, U9, U11 usw.). Alle Alben sind erfunden, die Bilder gezeichnet. Login, Hochladen und Datenbank gibt es hier nicht.
+Testet das Layout eines Fotoalbums mit einem Ordner pro Team (U9, U11, U13 usw.). Alle Alben sind erfunden, die Bilder gezeichnet. Login, Hochladen und Datenbank gibt es hier nicht.
 
 | Datei | Inhalt |
 |---|---|
